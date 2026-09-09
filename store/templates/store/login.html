@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+{% load static %}
+<html lang="es">
+<head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+<title>Login | CA Natural</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+    :root {
+        --cream: #fbf7ef;
+        --linen: #eee5d5;
+        --sage: #8ba17b;
+        --moss: #314435;
+        --forest: #10261b;
+        --leaf: #c8d8aa;
+        --gold: #c49b4f;
+        --clay: #a66f52;
+        --ink: #172018;
+        --muted: #6c7468;
+        --white: #ffffff;
+        
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+
+        display: grid;
+        place-items: center;
+
+        padding: 30px;
+
+        background:
+            radial-gradient(
+                circle at 15% 20%,
+                rgba(196, 155, 79, 0.24),
+                transparent 26%
+                
+            ),
+            radial-gradient(
+                circle at 82% 14%,
+                rgba(196, 155, 79, 0.24),
+                transparent 26%
+            ),
+            linear-gradient(
+                145deg,
+                #fffaf1 0%,
+                #eef4e4 48%,
+                #f7efe2 100%
+            );
+        
+        color: var(--ink);
+
+        font-family: "DM Sans", system-ui, sans-serif;
+    }
+
+    .login.container {
+        width: min(440px, 100px);
+    }
+
+    .login-card {
+        padding: 42px;
+        border: 1px solid rgba(49, 68, 53, 0.14);
+        border-radius: 24px;
+
+        background: rgba(255, 255, 255, 0.76);
+
+        box-shadow: 
+            0 30px 80px rgba(16, 38, 27, 0.16);
+
+            backdrop-filter: blur(20px);
+    }
+
+    .brand {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 18px;
+    }
+
+    .brand img {
+        width: 82px;
+        height: 62px;
+        object-fit: contain;
+    }
+
+    .eyebrow {
+        margin: 0 0 8px;
+        text-align: center;
+        color: var(--gold);
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.20em;
+        text-transform: uppercase;
+
+    }
+
+    h1 {
+        margin: 0;
+        text-align: center;
+        color: var(--forest);
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(3.2rem, 8vw, 4.5rem);
+        line-height: 0.95;
+    }
+
+    .subtitle {
+        max-width: 330px;
+        margin: 18px auto 32px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    form p {
+        margin: 0 0 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--forest);
+        font-size: 0.85rem;
+        font-weight: 700;
+    }
+
+    input {
+        width: 100%;
+        min-height: 50px;
+        padding: 0 16px;
+        border: 1px solid rgba(49, 68, 53, 0.20);
+        border-radius: 12px;
+        background: rgba(251, 247, 239, 0.75);
+        color: var(--ink);
+        font-family: "DM Sans", system-ui, sans-serif;
+        font-size: 1rem;
+        transition: 
+            border-color 0.25s ease,
+            box-shadow 0.25s ease,
+            background 0.25s ease;
+    }
+
+    input:focus {
+        border-color: var(--forest);
+        background: var(--white);
+        outline: none;
+        box-shadow:
+            0 0 0 3px rgba(16, 38, 27, 0.08);
+    }
+    
+    .helptext {
+        display: block;
+        margin-top: 7px;
+        color: var(--muted);
+        font-size: 0.75rem;
+        line-height: 1.4;
+    }
+
+    .errorlist {
+        margin: 7px 0 0;
+        padding: 0;
+        list-style: none;
+        color: var(--clay);
+        font-size: 0.82rem;
+    }
+
+    .login-button {
+        width: 100%;
+        min-height: 52px;
+        margin-top: 8px;
+        border: none;
+        border-radius: 999px;
+        background: var(--forest);
+        color: var(--white);
+        font-family: "DM Sans", system-ui, sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 
+            0 14px 30px rgba(16, 38, 27, 0.22);
+
+        transition: 
+            transform 0.25s ease,
+            box-shadow 0.25s ease,
+            background 0.25s ease;
+    }
+    .login-button:hover {
+        transform: translateY(-2px);
+
+        background: #1f3a28;
+
+        box-shadow:
+            0 18px 36px rgba(16, 38, 27, 0.28);
+    }
+
+    .login-button:active {
+        transform: translateY(0);
+    }
+
+    .register-text {
+        margin: 26px 0 0;
+
+        text-align: center;
+
+        color: var(--muted);
+
+        font-size: 0.88rem;
+    }
+
+    .register-text a {
+        color: var(--forest);
+
+        font-weight: 800;
+
+        text-decoration: none;
+
+        transition: color 0.25s ease;
+    }
+
+    .register-text a:hover {
+        color: var(--gold);
+    }
+
+    .back-home {
+        display: block;
+
+        margin-top: 18px;
+
+        text-align: center;
+
+        color: var(--muted);
+
+        font-size: 0.82rem;
+
+        text-decoration: none;
+
+        transition: color 0.25s ease;
+    }
+
+    .back-home:hover {
+        color: var(--forest);
+    }
+
+    @media (max-width: 520px) {
+
+        body {
+            padding: 18px;
+        }
+
+        .login-card {
+            padding: 32px 24px;
+        }
+
+    }
+
+</style>
+
+</head>
+
+<body>
+
+<main class="login-container">
+
+    <section class="login-card">
+
+        <div class="brand">
+            <img
+                src="{% static 'ca-logos/CA logos/CA logo.png' %}"
+                alt="CA Natural logo"
+            >
+        </div>
+
+        <p class="eyebrow">
+            Welcome back
+        </p>
+
+        <h1>
+            Login
+        </h1>
+
+        <p class="subtitle">
+            Sign in to your CA Natural account and continue your natural care journey.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button
+                class="login-button"
+                type="submit"
+            >
+                Iniciar sesión
+            </button>
+
+        </form>
+
+        <p class="register-text">
+            ¿No tienes una cuenta?
+            <a href="{% url 'register' %}">
+                Crear cuenta
+            </a>
+        </p>
+
+        <a
+            class="back-home"
+            href="{% url 'home' %}"
+        >
+            ← Volver a CA Natural
+        </a>
+
+    </section>
+
+</main>
+
+</body> </html>
+
+
+</style>
+</html>
+
+

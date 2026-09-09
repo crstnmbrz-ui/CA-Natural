@@ -1,0 +1,427 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CA Natural | Create Account</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --cream: #fbf7ef;
+            --linen: #eee5d5;
+            --sage: #8ba17b;
+            --moss: #314435;
+            --forest: #10261b;
+            --leaf: #c8d8aa;
+            --gold: #c49b4f;
+            --ink: #172018;
+            --muted: #6c7468;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            display: grid;
+            place-items: center;
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(200, 216, 170, 0.65),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 85% 15%,
+                    rgba(196, 155, 79, 0.20),
+                    transparent 28%
+                ),
+                linear-gradient(
+                    145deg,
+                    #fffaf1 0%,
+                    #eef4e4 50%,
+                    #f7efe2 100%
+                );
+
+            color: var(--ink);
+            font-family: "DM Sans", system-ui, sans-serif;
+            padding: 30px;
+        }
+
+        .register-container {
+            width: min(1050px, 100%);
+
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+
+            background: rgba(255, 255, 255, 0.68);
+
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 30px 80px rgba(16, 38, 27, 0.16);
+
+            backdrop-filter: blur(20px);
+        }
+
+        /* LEFT SIDE */
+
+        .register-brand {
+            position: relative;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            padding: 60px;
+
+            color: var(--white);
+
+            background:
+                radial-gradient(
+                    circle at 80% 20%,
+                    rgba(196, 155, 79, 0.28),
+                    transparent 32%
+                ),
+                linear-gradient(
+                    145deg,
+                    #07150f,
+                    #10261b 55%,
+                    #1f3a28
+                );
+        }
+
+        .logo {
+            width: 90px;
+            height: 70px;
+            object-fit: contain;
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            margin: 0 0 14px;
+
+            color: #f0cc7d;
+
+            font-size: 0.75rem;
+            font-weight: 800;
+
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+        }
+
+        .register-brand h1 {
+            margin: 0;
+
+            font-family: "Cormorant Garamond", Georgia, serif;
+
+            font-size: clamp(3.5rem, 6vw, 6rem);
+            line-height: 0.9;
+        }
+
+        .register-brand p {
+            max-width: 430px;
+
+            margin: 25px 0 0;
+
+            color: rgba(255, 255, 255, 0.72);
+
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        
+
+        .register-form-area {
+            padding: 55px;
+            background: rgba(251, 247, 239, 0.82);
+        }
+
+        .register-form-area h2 {
+            margin: 0;
+
+            color: var(--forest);
+
+            font-family: "Cormorant Garamond", Georgia, serif;
+
+            font-size: 3rem;
+            line-height: 1;
+        }
+
+        .subtitle {
+            margin: 12px 0 32px;
+
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        form p {
+            margin: 0 0 20px;
+        }
+
+        label {
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: var(--forest);
+
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+
+            padding: 14px 16px;
+
+            border: 1px solid rgba(49, 68, 53, 0.18);
+            border-radius: 12px;
+
+            background: rgba(255, 255, 255, 0.75);
+
+            color: var(--ink);
+
+            font: inherit;
+
+            transition:
+                border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+        }
+
+        input:focus {
+            border-color: var(--gold);
+
+            background: var(--white);
+
+            outline: none;
+
+            box-shadow:
+                0 0 0 3px rgba(196, 155, 79, 0.14);
+        }
+
+        .helptext {
+            display: block;
+
+            margin-top: 7px;
+
+            color: var(--muted);
+
+            font-size: 0.75rem;
+            line-height: 1.5;
+        }
+
+        ul.errorlist {
+            margin: 6px 0 8px;
+            padding: 0;
+
+            list-style: none;
+
+            color: #9b3d35;
+
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .create-button {
+            width: 100%;
+
+            min-height: 50px;
+
+            margin-top: 8px;
+
+            border: none;
+            border-radius: 999px;
+
+            background: var(--forest);
+            color: var(--white);
+
+            font: inherit;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 14px 30px rgba(16, 38, 27, 0.20);
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .create-button:hover {
+            transform: translateY(-2px);
+
+            background: #1f3a28;
+
+            box-shadow:
+                0 18px 36px rgba(16, 38, 27, 0.28);
+        }
+
+        .login-link {
+            margin-top: 25px;
+
+            text-align: center;
+
+            color: var(--muted);
+
+            font-size: 0.9rem;
+        }
+
+        .login-link a {
+            color: var(--forest);
+
+            font-weight: 800;
+
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            color: var(--gold);
+        }
+
+        .back-home {
+            display: inline-block;
+
+            margin-top: 18px;
+
+            color: var(--muted);
+
+            font-size: 0.8rem;
+
+            text-decoration: none;
+        }
+
+        .back-home:hover {
+            color: var(--forest);
+        }
+
+        @media (max-width: 760px) {
+
+            body {
+                padding: 16px;
+            }
+
+            .register-container {
+                grid-template-columns: 1fr;
+            }
+
+            .register-brand {
+                padding: 40px 30px;
+            }
+
+            .register-brand h1 {
+                font-size: 4rem;
+            }
+
+            .logo {
+                width: 70px;
+                height: 55px;
+                margin-bottom: 22px;
+            }
+
+            .register-form-area {
+                padding: 35px 25px;
+            }
+
+            .register-form-area h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="register-container">
+
+        <section class="register-brand">
+
+            <img
+                class="logo"
+                src="{% static 'ca-logos/CA logos/CA logo.png' %}"
+                alt="CA Natural logo"
+            >
+
+            <p class="eyebrow">
+                Natural care
+            </p>
+
+            <h1>
+                Join<br>
+                CA Natural.
+            </h1>
+
+            <p>
+                Create your account and become part of the
+                CA Natural community. Natural care, real results.
+            </p>
+
+        </section>
+
+
+        <section class="register-form-area">
+
+            <h2>Create Account</h2>
+
+            <p class="subtitle">
+                Create your account to enjoy a more personalized
+                CA Natural experience.
+            </p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button
+                    class="create-button"
+                    type="submit"
+                >
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="login-link">
+                Already have an account?
+                <a href="/login/">Log in</a>
+            </p>
+
+            <a
+                class="back-home"
+                href="/"
+            >
+                ← Back to CA Natural
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
+
+
+

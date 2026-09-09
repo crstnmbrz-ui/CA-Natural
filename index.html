@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{% load static %}
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -254,7 +255,7 @@
       z-index: -2;
       background:
         linear-gradient(115deg, rgba(6, 19, 13, 0.86), rgba(16, 38, 27, 0.72)),
-        url("Products phtotos/Soaps.jpeg") center/cover;
+        url("{% static 'ca-logos/CA logos/Products phtotos/Soaps.jpeg' %}") center/cover;
       opacity: 0.16;
       filter: saturate(0.72) contrast(1.12);
     }
@@ -445,6 +446,29 @@
       background: transparent;
       color: var(--forest);
       border: 1px solid rgba(49, 68, 53, 0.24);
+      box-shadow: none;
+    }
+    .soap-select {
+      width: auto;
+      min-height: auto;
+      margin: 0 0 18px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--forest);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      appearance: none;
+    }
+
+    .soap-select:hover {
+      color: var(--gold);
+    }
+
+    .soap-select:focus {
+      color: var(--gold);
       box-shadow: none;
     }
 
@@ -815,6 +839,231 @@
         transform: scale(1) translateY(0);
       }
     }
+    /* cart code */
+
+    .cart-button {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--forest);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .cart-icon {
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: 1px;
+      right: 0;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #171105;
+      display: grid;
+      place-items: center;
+      font-size: 0.65rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .cart-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(420px, 92vw);
+      height: 100vh;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+      color: var(--forest);
+      box-shadow: -20px 0 60px rgba(16, 38, 27, 0.2);
+      transform: translateX(100%);
+      opacity: 0.98;
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease;
+    }
+    
+    .cart-panel.open {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 26px;
+      border-bottom: 1px solid rgba(49, 68, 53, 0.12);
+    }
+
+    .cart-header h2 {
+      font-size: 2.4rem;
+      color: var(--forest);
+    }
+
+    .cart-close {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(49, 68, 53, 0.16);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--forest);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+
+    }
+    .cart-close:hover {
+      background: var(--forest);
+      color: var(--white);
+
+    }
+
+    .cart-item {
+      position: relative;
+    }
+
+    .remove-cart-item {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+
+      border: none;
+      background: transparent;
+      padding: 4px;
+
+      font-size: 1rem;
+      cursor: pointer;
+
+      opacity: 0.55;
+      
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 26px;
+    }
+
+    .cart-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 40px 16px 0;
+      border-bottom: 1px solid rgba(49, 68, 53, 0.12);
+    }
+
+    .cart-item > img {
+      width: 75px;
+      height: 75px;
+      object-fit: contain;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #edf4e5, #fff7e8);
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-info h3 {
+      margin: 0 0 6px;
+      font-family: "Dm Sans", system-ui, sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      color: var(--forest);
+    }
+
+    .cart-item-info p {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 4px;
+    }
+
+    .quantity-controls button {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 1px solid rgba(49, 68, 53, 0.2);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--forest);
+      cursor: pointer;
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1;
+
+      transition: 
+      background 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease;
+    }
+
+    .quantity-controls button:hover {
+      background: var(--forest);
+      color: var(--white);
+      border-color: var(--forest);
+      transform: scale(1.08);
+    }
+
+    .quantity-controls button:active {
+      transform: scale(0.94);
+    }
+
+    .quantity-controls span {
+      min-width: 18px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .empty-cart {
+      margin: 40px 0;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .cart-footer {
+      padding: 24px 26px;
+      border-top: 1px solid rgba(49, 68, 53, 0.12);
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .cart-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      color: var(--muted);
+    }
+
+    .cart-total strong {
+      color: var(--forest);
+      font-size: 1.2rem;
+    }
+
+
+  
 
     @media (max-width: 1080px) {
       .nav-links {
@@ -929,12 +1178,79 @@
         flex-direction: column;
       }
     }
+
+    .login-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      color: inherit;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.25s ease;
+
+    }
+
+    .login-button:hover {
+      background: var(--forest);
+      border-color: var(--ink);
+      color: #ffffff;
+      box-shadow: 
+          0 0 10px rgba(34, 139, 34, 0.55)
+          0 0 22px rgba(34, 139, 34, 0.30);
+          
+      transform: translateY(-1px);
+    }
+
+    .login-button:active {
+      background: var(--forest);
+      border-color: var(--ink);
+      color: #ffffff;
+      box-shadow:
+          0 0 8px rgba(34, 139, 34, 0.7);
+      transform: translateY(0);
+    }
+    button,
+    a,
+    input,
+    select,
+    textarea {
+      outline: none !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus,
+    button:focus-visible,
+    button:active,
+    a:focus,
+    a:focus-visible,
+    a:active,
+    input:focus,
+    select:focus,
+    select:focus-visible,
+    textarea:focus,
+    textarea:focus-visible {
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    a,
+    .cart-button,
+    .cart-close,
+    .quantity-controls button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    
   </style>
 </head>
 <body>
   <header class="site-header">
     <a class="brand-lockup" href="#home" aria-label="CA Natural home">
-      <img src="CA logo.png" alt="CA Natural logo" />
+      <img src="{% static 'ca-logos/CA logos/CA logo.png' %}" alt="CA Natural logo" />
       <span>CA Natural</span>
     </a>
     <nav class="nav-links" aria-label="Primary navigation">
@@ -945,7 +1261,43 @@
       <a href="#reviews">Reviews</a>
     </nav>
     <a class="nav-cta" href="#products">Shop</a>
+
+    {% if user.is_authenticated %}
+        <span class="login-button">👤</span>
+        <a class="login-button" href="/logout/">Logout</a>
+    {% else %}
+        <a class="login-button" href="/login/">Login</a>
+    {% endif %}
+
+    <button class="cart-button" type="button" aria-label="Open shopping cart" onclick="openCart()">
+      <span class="cart-icon">🛒</span>
+      <span class="cart-count">0</span>
+    </button>
+
   </header>
+
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h2> Your Cart</h2>
+      <button class="cart-close" type="button" onclick="closeCart()">x</button>
+  </div>
+
+  <div class="cart-items" id="cartItems">
+    <p class="empty-cart">Your cart is empty</p>
+  </div>
+
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cartTotal">$0</strong>
+  </div>
+
+  <button class="button" type="button">Checkout</button>
+    </div>
+  </div>
+
+
+  
 
   <main>
     <section class="hero" id="home">
@@ -958,7 +1310,7 @@
 
         <div class="bottle-stage" aria-label="Animated CA Natural shampoo showcase">
           <div class="bottle-wrap">
-            <img class="hero-bottle" src="CA logos/CA animated shampoo.png" alt="CA Natural animated shampoo bottle" />
+            <img class="hero-bottle" src="{% static 'ca-logos/CA logos/CA animated shampoo.png' %}" alt="CA Natural animated shampoo bottle" />
           </div>
         </div>
       </div>
@@ -982,42 +1334,55 @@
       </div>
       <div class="product-grid">
         <article class="product-card shampoo reveal">
-          <div class="product-media"><img src="Products phtotos/shampoo.png" alt="CA Natural Shampoo product photo" /></div>
+          <div class="product-media"><img src="{% static 'ca-logos/CA logos/Products phtotos/shampoo.png' %}" alt="CA Natural Shampoo product photo" /></div>
           <div class="product-content">
             <div class="product-topline"><h3>CA Natural Shampoo</h3><span class="price">$14</span></div>
             <p class="description">Natural shampoo with rosemary, aloe vera, mint and honey. Reduces hair loss, stimulates growth, adds volume, and is free of parabens and silicones.</p>
             <ul class="benefits"><li>growth</li><li>less hair loss</li><li>strength</li><li>volume</li><li>scalp support</li></ul>
-            <a class="button light" href="#products">Shop Now</a>
+            <button class="button light" type="button" onclick="addToCart('Ca Natural Shampoo', 14, `{% static 'ca-logos/CA logos/Products phtotos/shampoo.png' %}`)">
+              Add to cart
+              </button> 
           </div>
         </article>
 
         <article class="product-card soap reveal">
-          <div class="product-media"><img src="Products phtotos/soaps.png" alt="CA Natural Handmade Soaps product photo" /></div>
+          <div class="product-media"><img src="{% static 'ca-logos/CA logos/Products phtotos/soaps.png' %}" alt="CA Natural Handmade Soaps product photo" /></div>
           <div class="product-content">
             <div class="product-topline"><h3>CA Natural Handmade Soaps</h3><span class="price">$8 / $10</span></div>
             <p class="description">100% natural soaps for skin and face with goat milk, glycerin, vitamin E, coconut oil, olive oil, collagen, honey, and almond oil.</p>
             <ul class="benefits"><li>face & body</li><li>all skin types</li><li>citrus</li><li>coffee scrub</li><li>charcoal</li></ul>
-            <a class="button light" href="#products">Shop Now</a>
+            <select id="soapSize" class="soap-select">
+              <option value="8">Small - $8</option>
+              <option value="10">Large - $10</option>
+            </select>
+            <button class="button light" type="button" onclick="addSoapToCart()">
+              Add to Cart
+            </button>
           </div>
         </article>
 
         <article class="product-card elixir reveal">
-          <div class="product-media"><img src="Products phtotos/elixir.png" alt="CA Natural Hair Growth Elixir product photo" /></div>
+          <div class="product-media"><img src="{% static 'ca-logos/CA logos/elixir.png' %}" alt="CA Natural Hair Growth Elixir product photo" /></div>
           <div class="product-content">
             <div class="product-topline"><h3>CA Natural Hair Growth Elixir</h3><span class="price">$16</span></div>
             <p class="description">Natural oil treatment for stronger, fuller-looking hair. Moisturizes the scalp, strengthens roots, and reduces dryness.</p>
             <ul class="benefits"><li>fuller look</li><li>root strength</li><li>moisture</li><li>natural routine</li></ul>
-            <a class="button light" href="#products">Shop Now</a>
+            <button class="button light" type="button" onclick="addToCart('CA Natural Hait Growth Elixir', 16, `{% static 'ca-logos/CA logos/elixir.png' %}`)">
+            Add to Cart
+            </button>
+
           </div>
         </article>
 
         <article class="product-card hair-balm reveal">
-          <div class="product-media"><img src="Products phtotos/hair balm.png" alt="CA Natural Anti-Dandruff Hair Balm product photo" /></div>
+          <div class="product-media"><img src="{% static 'ca-logos/CA logos/Products phtotos/hair balm.png' %}" alt="CA Natural Anti-Dandruff Hair Balm product photo" /></div>
           <div class="product-content">
             <div class="product-topline"><h3>CA Natural Anti-Dandruff Hair Balm</h3><span class="price">$10</span></div>
             <p class="description">Natural scalp balm to reduce dandruff, calm itchiness, and restore scalp balance with a creamy pre-shower texture.</p>
             <ul class="benefits"><li>dandruff care</li><li>calms itch</li><li>scalp balance</li><li>chemical-free</li></ul>
-            <a class="button light" href="#products">Shop Now</a>
+            <button class="button light" type="button" onclick="addToCart('CA Natural Anti-Dandruff Hair Balm', 10, `{% static 'ca-logos/CA logos/Products phtotos/hair balm.png' %}`)">
+              Add to cart
+            </button>
           </div>
         </article>
       </div>
@@ -1033,8 +1398,8 @@
         <article class="merch-card tshirts reveal">
           <span class="badge">Coming Soon</span>
           <div class="shirt-carousel" aria-label="CA Natural T-shirt front and back preview">
-            <img src="Merchandise/CA Natural T shirt front1.png" alt="CA Natural T-shirt front" />
-            <img src="Merchandise/CA natural  Tshirt back 1.png" alt="CA Natural T-shirt back" />
+            <img src="{% static 'ca-logos/CA logos/Merchandise/CA Natural T shirt front1.png' %}" alt="CA Natural T-shirt front" />
+            <img src="{% static 'ca-logos/CA logos/Merchandise/CA natural  Tshirt back 1.png' %}" alt="CA Natural T-shirt back" />
           </div>
           <h3>T-shirts</h3>
           <p class="description">Soft cotton essentials with crisp CA Natural branding.</p>
@@ -1042,9 +1407,9 @@
         <article class="merch-card hats reveal">
           <span class="badge">Shop</span>
           <div class="hat-carousel" aria-label="CA Natural hats preview">
-            <img src="CA brown hat.png" alt="CA Natural brown hat" />
-            <img src="CA natural green hat.png" alt="CA Natural green hat" />
-            <img src="CA Natural beach had.png" alt="CA Natural beach hat" />
+            <img src="{% static 'ca-logos/CA logos/CA brown hat.png' %}" alt="CA Natural brown hat" />
+            <img src="{% static 'ca-logos/CA logos/CA natural green hat.png' %}" alt="CA Natural green hat" />
+            <img src="{% static 'ca-logos/CA logos/CA Natural beach had.png' %}" alt="CA Natural beach hat" />
           </div>
           <h3>Caps / Hats</h3>
           <p class="description">Clean everyday headwear in warm neutral tones.</p>
@@ -1102,7 +1467,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <a class="footer-logo" href="#home"><img src="ca-natural-logo.png" alt="CA Natural logo" />CA Natural</a>
+      <a class="footer-logo" href="#home"><img src="{% static 'ca-logos/CA logos/ca-natural-logo.png' %}" alt="CA Natural logo" />CA Natural</a>
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="#about">About</a>
         <a href="#products">Products</a>
@@ -1147,6 +1512,142 @@
         track.scrollBy({ left: direction * track.clientWidth * 0.9, behavior: "smooth" });
       });
     });
+    const cart = [];
+    function addToCart(productName, productPrice, productImage) {
+      const existingProduct = cart.find(product=> product.name === productName);
+
+      if (existingProduct) {
+        existingProduct.quantity++;
+      } else {
+        cart.push({
+          name: productName,
+          price: productPrice,
+          image: productImage,
+          quantity: 1
+        });
+      }
+      
+
+      console.log("Name:", productName);
+      console.log("Price:", productPrice);
+      console.log("Image", productImage)
+
+      updateCartCount();
+      displayCart();
+      updateCartTotal();
+    }
+    function updateCartCount() {
+      const cartCount = document.querySelector(".cart-count");
+
+      let totalItems = 0;
+
+      cart.forEach(function(product) {
+        totalItems += product.quantity;
+
+      });
+
+      cartCount.textContent = totalItems
+
+    }
+
+    function displayCart() {
+      const cartItems = document.getElementById("cartItems");
+
+      cartItems.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p class="empty-cart">Your Cart is empty.</p>';
+        return;
+      }
+
+      cart.forEach(function(product) {
+        const cartItem = document.createElement("div");
+
+        cartItem.className = "cart-item";
+
+        cartItem.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+
+            <div class="cart-item-info">
+                <h3>${product.name}</h3>
+                <p>$${product.price * product.quantity}</p>
+
+                <div class="quantity-controls">
+                  <button type="button" onclick="changeQuantity(${cart.indexOf(product)}, -1)">-</button>
+                  <span>${product.quantity}</span>
+                  <button type="button" onclick="changeQuantity(${cart.indexOf(product)}, 1)">+</button>
+              </div>
+          </div>
+
+            <button class="remove-cart-item" type="button" onclick="removeFromCart(${cart.indexOf(product)})" aria-label="Remove one unit">
+              🗑️
+            </button>
+        `;
+
+        cartItems.appendChild(cartItem);
+      }); 
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+
+      updateCartCount();
+      displayCart();
+      updateCartTotal();
+    }
+
+    function changeQuantity(index, amount) {
+      cart[index].quantity += amount;
+
+      if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+      }
+
+      updateCartCount();
+      displayCart();
+      updateCartTotal();
+    }
+
+    function addSoapToCart() {
+      const soapSize = document.getElementById("soapSize");
+      const price = Number(soapSize.value);
+      const size = soapSize.value === "8" ? "Small" : "Large"
+
+      addToCart(
+        `CA Natural Soap - ${size}`,
+        price,
+        "{% static 'ca-logos/CA logos/Products phtotos/soaps.png' %}"
+      );
+    }
+
+    function openCart() {
+      const cartPanel = document.getElementById("cartPanel");
+
+      cartPanel.classList.add("open");
+    }
+    function closeCart() {
+      const cartPanel = document.getElementById("cartPanel")
+
+      cartPanel.classList.remove("open");
+    }
+
+    updateCartCount();
+    displayCart();
+    updateCartTotal();
+
+    function updateCartTotal() {
+      const cartTotal = document.getElementById("cartTotal");
+
+      let total = 0;
+
+      cart.forEach(function(product){ 
+        total += product.price * product.quantity;
+      });
+
+      cartTotal.textContent = `$${total}`;
+    }
   </script>
 </body>
 </html>
+
+

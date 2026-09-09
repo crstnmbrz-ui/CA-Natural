@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify your email</title>
+</head>
+
+<body>
+
+    <h1>Verify your email</h1>
+
+    <p>We've sent a verification code to your email.</p>
+
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="code"
+            placeholder="Enter your 6-digit code"
+            maxlength="6"
+            required
+        >
+
+        <button type="submit">
+            Verify email
+        </button>
+    </form>
+
+</body>
+</html>
+
