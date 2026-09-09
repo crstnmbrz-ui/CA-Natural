@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-{% load static %}
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -255,7 +254,7 @@
       z-index: -2;
       background:
         linear-gradient(115deg, rgba(6, 19, 13, 0.86), rgba(16, 38, 27, 0.72)),
-        url("{% static 'ca-logos/CA logos/Products phtotos/Soaps.jpeg' %}") center/cover;
+        url("static/ca-logos/CA logos/Products phtotos/Soaps.jpeg") center/cover;
       opacity: 0.16;
       filter: saturate(0.72) contrast(1.12);
     }
@@ -1250,7 +1249,7 @@
 <body>
   <header class="site-header">
     <a class="brand-lockup" href="#home" aria-label="CA Natural home">
-      <img src="{% static 'ca-logos/CA logos/CA logo.png' %}" alt="CA Natural logo" />
+      <img src="static/ca-logos/CA logos/CA logo.png" alt="CA Natural logo" />
       <span>CA Natural</span>
     </a>
     <nav class="nav-links" aria-label="Primary navigation">
@@ -1261,13 +1260,7 @@
       <a href="#reviews">Reviews</a>
     </nav>
     <a class="nav-cta" href="#products">Shop</a>
-
-    {% if user.is_authenticated %}
-        <span class="login-button">👤</span>
-        <a class="login-button" href="/logout/">Logout</a>
-    {% else %}
-        <a class="login-button" href="/login/">Login</a>
-    {% endif %}
+    <a class="login-button" href="/login/">Login</a>
 
     <button class="cart-button" type="button" aria-label="Open shopping cart" onclick="openCart()">
       <span class="cart-icon">🛒</span>
@@ -1310,7 +1303,7 @@
 
         <div class="bottle-stage" aria-label="Animated CA Natural shampoo showcase">
           <div class="bottle-wrap">
-            <img class="hero-bottle" src="{% static 'ca-logos/CA logos/CA animated shampoo.png' %}" alt="CA Natural animated shampoo bottle" />
+            <img class="hero-bottle" src="static/ca-logos/CA logos/CA animated shampoo.png" alt="CA Natural animated shampoo bottle" />
           </div>
         </div>
       </div>
@@ -1334,19 +1327,19 @@
       </div>
       <div class="product-grid">
         <article class="product-card shampoo reveal">
-          <div class="product-media"><img src="{% static 'ca-logos/CA logos/Products phtotos/shampoo.png' %}" alt="CA Natural Shampoo product photo" /></div>
+          <div class="product-media"><img src="static/ca-logos/CA logos/Products phtotos/shampoo.png" alt="CA Natural Shampoo product photo" /></div>
           <div class="product-content">
             <div class="product-topline"><h3>CA Natural Shampoo</h3><span class="price">$14</span></div>
             <p class="description">Natural shampoo with rosemary, aloe vera, mint and honey. Reduces hair loss, stimulates growth, adds volume, and is free of parabens and silicones.</p>
             <ul class="benefits"><li>growth</li><li>less hair loss</li><li>strength</li><li>volume</li><li>scalp support</li></ul>
-            <button class="button light" type="button" onclick="addToCart('Ca Natural Shampoo', 14, `{% static 'ca-logos/CA logos/Products phtotos/shampoo.png' %}`)">
+            <button class="button light" type="button" onclick="addToCart('Ca Natural Shampoo', 14, `static/ca-logos/CA logos/Products phtotos/shampoo.png`)">
               Add to cart
               </button> 
           </div>
         </article>
 
         <article class="product-card soap reveal">
-          <div class="product-media"><img src="{% static 'ca-logos/CA logos/Products phtotos/soaps.png' %}" alt="CA Natural Handmade Soaps product photo" /></div>
+          <div class="product-media"><img src="static/ca-logos/CA logos/Products phtotos/soaps.png" alt="CA Natural Handmade Soaps product photo" /></div>
           <div class="product-content">
             <div class="product-topline"><h3>CA Natural Handmade Soaps</h3><span class="price">$8 / $10</span></div>
             <p class="description">100% natural soaps for skin and face with goat milk, glycerin, vitamin E, coconut oil, olive oil, collagen, honey, and almond oil.</p>
@@ -1362,12 +1355,12 @@
         </article>
 
         <article class="product-card elixir reveal">
-          <div class="product-media"><img src="{% static 'ca-logos/CA logos/elixir.png' %}" alt="CA Natural Hair Growth Elixir product photo" /></div>
+          <div class="product-media"><img src="static/ca-logos/CA logos/elixir.png" alt="CA Natural Hair Growth Elixir product photo" /></div>
           <div class="product-content">
             <div class="product-topline"><h3>CA Natural Hair Growth Elixir</h3><span class="price">$16</span></div>
             <p class="description">Natural oil treatment for stronger, fuller-looking hair. Moisturizes the scalp, strengthens roots, and reduces dryness.</p>
             <ul class="benefits"><li>fuller look</li><li>root strength</li><li>moisture</li><li>natural routine</li></ul>
-            <button class="button light" type="button" onclick="addToCart('CA Natural Hait Growth Elixir', 16, `{% static 'ca-logos/CA logos/elixir.png' %}`)">
+            <button class="button light" type="button" onclick="addToCart('CA Natural Hait Growth Elixir', 16, `static/ca-logos/CA logos/elixir.png`)">
             Add to Cart
             </button>
 
@@ -1375,12 +1368,12 @@
         </article>
 
         <article class="product-card hair-balm reveal">
-          <div class="product-media"><img src="{% static 'ca-logos/CA logos/Products phtotos/hair balm.png' %}" alt="CA Natural Anti-Dandruff Hair Balm product photo" /></div>
+          <div class="product-media"><img src="static/ca-logos/CA logos/Products phtotos/hair balm.png" alt="CA Natural Anti-Dandruff Hair Balm product photo" /></div>
           <div class="product-content">
             <div class="product-topline"><h3>CA Natural Anti-Dandruff Hair Balm</h3><span class="price">$10</span></div>
             <p class="description">Natural scalp balm to reduce dandruff, calm itchiness, and restore scalp balance with a creamy pre-shower texture.</p>
             <ul class="benefits"><li>dandruff care</li><li>calms itch</li><li>scalp balance</li><li>chemical-free</li></ul>
-            <button class="button light" type="button" onclick="addToCart('CA Natural Anti-Dandruff Hair Balm', 10, `{% static 'ca-logos/CA logos/Products phtotos/hair balm.png' %}`)">
+            <button class="button light" type="button" onclick="addToCart('CA Natural Anti-Dandruff Hair Balm', 10, `static/ca-logos/CA logos/Products phtotos/hair balm.png`)">
               Add to cart
             </button>
           </div>
@@ -1398,8 +1391,8 @@
         <article class="merch-card tshirts reveal">
           <span class="badge">Coming Soon</span>
           <div class="shirt-carousel" aria-label="CA Natural T-shirt front and back preview">
-            <img src="{% static 'ca-logos/CA logos/Merchandise/CA Natural T shirt front1.png' %}" alt="CA Natural T-shirt front" />
-            <img src="{% static 'ca-logos/CA logos/Merchandise/CA natural  Tshirt back 1.png' %}" alt="CA Natural T-shirt back" />
+            <img src="static/ca-logos/CA logos/Merchandise/CA Natural T shirt front1.png" alt="CA Natural T-shirt front" />
+            <img src="static/ca-logos/CA logos/Merchandise/CA natural  Tshirt back 1.png" alt="CA Natural T-shirt back" />
           </div>
           <h3>T-shirts</h3>
           <p class="description">Soft cotton essentials with crisp CA Natural branding.</p>
@@ -1407,9 +1400,9 @@
         <article class="merch-card hats reveal">
           <span class="badge">Shop</span>
           <div class="hat-carousel" aria-label="CA Natural hats preview">
-            <img src="{% static 'ca-logos/CA logos/CA brown hat.png' %}" alt="CA Natural brown hat" />
-            <img src="{% static 'ca-logos/CA logos/CA natural green hat.png' %}" alt="CA Natural green hat" />
-            <img src="{% static 'ca-logos/CA logos/CA Natural beach had.png' %}" alt="CA Natural beach hat" />
+            <img src="static/ca-logos/CA logos/CA brown hat.png" alt="CA Natural brown hat" />
+            <img src="static/ca-logos/CA logos/CA natural green hat.png" alt="CA Natural green hat" />
+            <img src="static/ca-logos/CA logos/CA Natural beach had.png" alt="CA Natural beach hat" />
           </div>
           <h3>Caps / Hats</h3>
           <p class="description">Clean everyday headwear in warm neutral tones.</p>
@@ -1467,7 +1460,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <a class="footer-logo" href="#home"><img src="{% static 'ca-logos/CA logos/ca-natural-logo.png' %}" alt="CA Natural logo" />CA Natural</a>
+      <a class="footer-logo" href="#home"><img src="static/ca-logos/CA logos/ca-natural-logo.png" alt="CA Natural logo" />CA Natural</a>
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="#about">About</a>
         <a href="#products">Products</a>
@@ -1616,7 +1609,7 @@
       addToCart(
         `CA Natural Soap - ${size}`,
         price,
-        "{% static 'ca-logos/CA logos/Products phtotos/soaps.png' %}"
+        "static/ca-logos/CA logos/Products phtotos/soaps.png"
       );
     }
 
@@ -1649,5 +1642,6 @@
   </script>
 </body>
 </html>
+
 
 
