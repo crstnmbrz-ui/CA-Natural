@@ -17,8 +17,13 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from store import views
+from store import payments
 
 urlpatterns = [
+    path("api/checkout/", payments.create_checkout, name="create_checkout"),
+    path("api/stripe/webhook/", payments.stripe_webhook, name="stripe_webhook"),
+    path("checkout/success/", payments.checkout_success, name="checkout_success"),
+    path("api/checkout/status/", payments.checkout_status, name="checkout_status"),
     path('admin/', admin.site.urls),
     path("register/", views.register, name="register"),
     path("login/", views.login_view, name="login"),

@@ -2,3 +2,5 @@ Django==6.1
 asgiref==3.12.1
 sqlparse==0.5.5
 tzdata==2026.3
+stripe==16.0.0
+python-dotenv==1.2.4

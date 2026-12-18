@@ -4,4 +4,6 @@ __pycache__/
 *.sqlite3
 .env
 .venv/
+.deps/
+staticfiles/
 CA Natural Website/

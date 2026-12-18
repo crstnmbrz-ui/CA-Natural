@@ -7,6 +7,9 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.core.mail import send_mail
 from .forms import RegisterForm
 from .models import EmailVerification
+from .catalog import CATALOG
+from django.templatetags.static import static
+from django.views.decorators.csrf import ensure_csrf_cookie
 
 
 
@@ -94,8 +97,10 @@ def login_view(request):
 
     return render(request, "store/login.html", {"form": form})
 
+@ensure_csrf_cookie
 def home(request):
-    return render(request, "index.html")
+    catalog = {sku: {**product, "image": static(product["image"])} for sku, product in CATALOG.items()}
+    return render(request, "index.html", {"checkout_catalog": catalog})
 
 def logout_view(request):
     logout(request)

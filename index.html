@@ -364,7 +364,7 @@
 
     .product-card.shampoo .product-media,
     .product-card.hair-balm .product-media,
-    .product-card.elixir .product-media,
+    .product-card.conditioner .product-media,
     .product-card.soap .product-media {
       width: min(82%, 320px);
       height: auto;
@@ -377,7 +377,7 @@
 
     .product-card.shampoo .product-media img,
     .product-card.hair-balm .product-media img,
-    .product-card.elixir .product-media img,
+    .product-card.conditioner .product-media img,
     .product-card.soap .product-media img {
       width: auto;
       height: auto;
@@ -858,6 +858,9 @@
       line-height: 1;
     }
 
+    #checkoutButton:disabled { opacity: .55; cursor: not-allowed; }
+    #checkoutMessage { font-size: .9rem; line-height: 1.5; }
+    #checkoutMessage:empty { display: none; }
     .cart-count {
       position: absolute;
       top: 1px;
@@ -1150,7 +1153,7 @@
 
       .product-card.shampoo .product-media,
       .product-card.hair-balm .product-media,
-      .product-card.elixir .product-media,
+      .product-card.conditioner .product-media,
       .product-card.soap .product-media {
         width: min(86%, 300px);
         height: auto;
@@ -1285,7 +1288,9 @@
       <strong id="cartTotal">$0</strong>
   </div>
 
-  <button class="button" type="button">Checkout</button>
+  <button class="button" id="checkoutButton" type="button" onclick="startCheckout()" disabled>Checkout</button>
+  <p id="checkoutMessage" role="status" aria-live="polite"></p>
+  <input type="hidden" id="checkoutCsrf" value="{{ csrf_token }}">
     </div>
   </div>
 
@@ -1332,7 +1337,7 @@
             <div class="product-topline"><h3>CA Natural Shampoo</h3><span class="price">$14</span></div>
             <p class="description">Natural shampoo with rosemary, aloe vera, mint and honey. Reduces hair loss, stimulates growth, adds volume, and is free of parabens and silicones.</p>
             <ul class="benefits"><li>growth</li><li>less hair loss</li><li>strength</li><li>volume</li><li>scalp support</li></ul>
-            <button class="button light" type="button" onclick="addToCart('Ca Natural Shampoo', 14, `static/ca-logos/CA logos/Products phtotos/shampoo.png`)">
+            <button class="button light" type="button" onclick="addToCart('shampoo')">
               Add to cart
               </button> 
           </div>
@@ -1354,13 +1359,13 @@
           </div>
         </article>
 
-        <article class="product-card elixir reveal">
-          <div class="product-media"><img src="static/ca-logos/CA logos/elixir.png" alt="CA Natural Hair Growth Elixir product photo" /></div>
+        <article class="product-card conditioner reveal">
+          <div class="product-media"><img src="static/ca-logos/CA logos/Products phtotos/conditioner white background.png" alt="CA Natural Honey Conditioner product photo" /></div>
           <div class="product-content">
-            <div class="product-topline"><h3>CA Natural Hair Growth Elixir</h3><span class="price">$16</span></div>
-            <p class="description">Natural oil treatment for stronger, fuller-looking hair. Moisturizes the scalp, strengthens roots, and reduces dryness.</p>
-            <ul class="benefits"><li>fuller look</li><li>root strength</li><li>moisture</li><li>natural routine</li></ul>
-            <button class="button light" type="button" onclick="addToCart('CA Natural Hait Growth Elixir', 16, `static/ca-logos/CA logos/elixir.png`)">
+            <div class="product-topline"><h3>CA Natural Honey Conditioner</h3><span class="price">$14.00</span></div>
+            <p class="description">500 mL · Honey, argan oil, vitamin E, and lavender deeply nourish hair, restore softness and shine, and help reduce breakage.</p>
+            <ul class="benefits"><li>hydration</li><li>smoothness</li><li>easy styling</li></ul>
+            <button class="button light" type="button" onclick="addToCart('conditioner')">
             Add to Cart
             </button>
 
@@ -1373,7 +1378,7 @@
             <div class="product-topline"><h3>CA Natural Anti-Dandruff Hair Balm</h3><span class="price">$10</span></div>
             <p class="description">Natural scalp balm to reduce dandruff, calm itchiness, and restore scalp balance with a creamy pre-shower texture.</p>
             <ul class="benefits"><li>dandruff care</li><li>calms itch</li><li>scalp balance</li><li>chemical-free</li></ul>
-            <button class="button light" type="button" onclick="addToCart('CA Natural Anti-Dandruff Hair Balm', 10, `static/ca-logos/CA logos/Products phtotos/hair balm.png`)">
+            <button class="button light" type="button" onclick="addToCart('hair-balm')">
               Add to cart
             </button>
           </div>
@@ -1505,143 +1510,8 @@
         track.scrollBy({ left: direction * track.clientWidth * 0.9, behavior: "smooth" });
       });
     });
-    const cart = [];
-    function addToCart(productName, productPrice, productImage) {
-      const existingProduct = cart.find(product=> product.name === productName);
-
-      if (existingProduct) {
-        existingProduct.quantity++;
-      } else {
-        cart.push({
-          name: productName,
-          price: productPrice,
-          image: productImage,
-          quantity: 1
-        });
-      }
-      
-
-      console.log("Name:", productName);
-      console.log("Price:", productPrice);
-      console.log("Image", productImage)
-
-      updateCartCount();
-      displayCart();
-      updateCartTotal();
-    }
-    function updateCartCount() {
-      const cartCount = document.querySelector(".cart-count");
-
-      let totalItems = 0;
-
-      cart.forEach(function(product) {
-        totalItems += product.quantity;
-
-      });
-
-      cartCount.textContent = totalItems
-
-    }
-
-    function displayCart() {
-      const cartItems = document.getElementById("cartItems");
-
-      cartItems.innerHTML = "";
-
-      if (cart.length === 0) {
-        cartItems.innerHTML = '<p class="empty-cart">Your Cart is empty.</p>';
-        return;
-      }
-
-      cart.forEach(function(product) {
-        const cartItem = document.createElement("div");
-
-        cartItem.className = "cart-item";
-
-        cartItem.innerHTML = `
-            <img src="${product.image}" alt="${product.name}">
-
-            <div class="cart-item-info">
-                <h3>${product.name}</h3>
-                <p>$${product.price * product.quantity}</p>
-
-                <div class="quantity-controls">
-                  <button type="button" onclick="changeQuantity(${cart.indexOf(product)}, -1)">-</button>
-                  <span>${product.quantity}</span>
-                  <button type="button" onclick="changeQuantity(${cart.indexOf(product)}, 1)">+</button>
-              </div>
-          </div>
-
-            <button class="remove-cart-item" type="button" onclick="removeFromCart(${cart.indexOf(product)})" aria-label="Remove one unit">
-              🗑️
-            </button>
-        `;
-
-        cartItems.appendChild(cartItem);
-      }); 
-    }
-
-    function removeFromCart(index) {
-      cart.splice(index, 1);
-
-      updateCartCount();
-      displayCart();
-      updateCartTotal();
-    }
-
-    function changeQuantity(index, amount) {
-      cart[index].quantity += amount;
-
-      if (cart[index].quantity <= 0) {
-        cart.splice(index, 1);
-      }
-
-      updateCartCount();
-      displayCart();
-      updateCartTotal();
-    }
-
-    function addSoapToCart() {
-      const soapSize = document.getElementById("soapSize");
-      const price = Number(soapSize.value);
-      const size = soapSize.value === "8" ? "Small" : "Large"
-
-      addToCart(
-        `CA Natural Soap - ${size}`,
-        price,
-        "static/ca-logos/CA logos/Products phtotos/soaps.png"
-      );
-    }
-
-    function openCart() {
-      const cartPanel = document.getElementById("cartPanel");
-
-      cartPanel.classList.add("open");
-    }
-    function closeCart() {
-      const cartPanel = document.getElementById("cartPanel")
-
-      cartPanel.classList.remove("open");
-    }
-
-    updateCartCount();
-    displayCart();
-    updateCartTotal();
-
-    function updateCartTotal() {
-      const cartTotal = document.getElementById("cartTotal");
-
-      let total = 0;
-
-      cart.forEach(function(product){ 
-        total += product.price * product.quantity;
-      });
-
-      cartTotal.textContent = `$${total}`;
-    }
   </script>
+  {{ checkout_catalog|json_script:"checkoutCatalog" }}
+  <script src="/static/store/cart.js" defer></script>
 </body>
 </html>
-
-
-

@@ -1,0 +1,33 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order status | CA Natural</title>
+
+  <style>
+    body { margin:0; font-family:system-ui,sans-serif; color:#183e30; background:#fbf7ef; --shadow:0 14px 40px #183e3015; min-height:100vh; display:grid; place-items:center; padding:24px; }
+    main { max-width:600px; padding:40px; background:white; border-radius:20px; box-shadow:var(--shadow); }
+    h1 { font-size:3rem; } p { line-height:1.6; overflow-wrap:anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">CA Natural</p>
+    {% if order %}
+      {% if not order.livemode %}<p>Test order — no real payment.</p>{% endif %}
+      <h1 id="statusTitle">{% if order.status == 'paid' %}Thank you for your order.{% else %}Confirming your payment.{% endif %}</h1>
+      <p id="statusMessage" role="status">{% if order.status == 'paid' %}Your payment is confirmed. We will prepare your order.{% else %}We are waiting for payment confirmation. Please do not pay again. You can refresh this page to check the status.{% endif %}</p>
+      <p>Order reference: {{ order.id }}</p>
+      {{ order.items|json_script:"purchasedItems" }}
+      <div id="orderStatus" data-status="{{ order.status }}"></div>
+      <script src="{% static 'store/order-status.js' %}" defer></script>
+    {% else %}
+      <h1>Order status unavailable.</h1>
+      <p>Open this page from your checkout in the same browser. If you already paid, please contact CA Natural before trying again.</p>
+    {% endif %}
+    <a class="button" href="/">Return to the store</a>
+  </main>
+</body>
+</html>
