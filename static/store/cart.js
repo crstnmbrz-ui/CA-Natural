@@ -1,4 +1,27 @@
-const catalog = JSON.parse(document.getElementById("checkoutCatalog").textContent);
+// Static hosting renders the product cards without the Django template context.
+// Only the server-provided catalog can initiate a checkout.
+function storefrontCatalog() {
+  const products = {};
+  for (const card of document.querySelectorAll(".product-card[data-sku]")) {
+    products[card.dataset.sku] = {
+      name: card.querySelector("h3").textContent.trim(),
+      unit_amount: Math.round(Number(card.querySelector(".price").textContent.replace("$", "")) * 100),
+      image: card.querySelector("img").src
+    };
+  }
+  for (const option of document.querySelectorAll("#soapSize option")) {
+    const size = option.textContent.split(" - ")[0].trim();
+    products["soap-" + size.toLowerCase()] = {
+      name: "CA Natural Soap - " + size,
+      unit_amount: Number(option.value) * 100,
+      image: document.querySelector(".product-card.soap img").src
+    };
+  }
+  return products;
+}
+
+const serverCatalog = document.getElementById("checkoutCatalog");
+const catalog = serverCatalog ? JSON.parse(serverCatalog.textContent) : storefrontCatalog();
 const cartKey = "ca-natural-cart-v1";
 const attemptKey = "ca-natural-checkout-attempt";
 let cart = [];
@@ -98,14 +121,18 @@ function renderCart() {
   }
   document.querySelector(".cart-count").textContent = count;
   document.getElementById("cartTotal").textContent = money(total);
-  document.getElementById("checkoutButton").disabled = !cart.length || checkoutBusy;
+  document.getElementById("checkoutButton").disabled = !serverCatalog || !cart.length || checkoutBusy;
+  if (!serverCatalog) {
+    document.getElementById("checkoutMessage").textContent =
+      cart.length ? "Online checkout is not available yet." : "";
+  }
 }
 
 function openCart() { document.getElementById("cartPanel").classList.add("open"); }
 function closeCart() { document.getElementById("cartPanel").classList.remove("open"); }
 
 async function startCheckout() {
-  if (!cart.length || checkoutBusy) return;
+  if (!serverCatalog || !cart.length || checkoutBusy) return;
   checkoutBusy = true;
   const message = document.getElementById("checkoutMessage");
   const button = document.getElementById("checkoutButton");
