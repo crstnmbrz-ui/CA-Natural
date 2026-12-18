@@ -9,7 +9,7 @@ CATALOG = {
     "shampoo": {"name": "CA Natural Shampoo", "unit_amount": 1400, "image": "ca-logos/CA logos/Products phtotos/shampoo.png"},
     "soap-small": {"name": "CA Natural Soap - Small", "unit_amount": 800, "image": "ca-logos/CA logos/Products phtotos/soaps.png"},
     "soap-large": {"name": "CA Natural Soap - Large", "unit_amount": 1000, "image": "ca-logos/CA logos/Products phtotos/soaps.png"},
-    "conditioner": {"name": "CA Natural Honey Conditioner", "unit_amount": 1400, "image": "ca-logos/CA logos/Products phtotos/conditioner white background.png"},
+    "conditioner": {"name": "CA Natural Honey Conditioner", "unit_amount": 1400, "image": "ca-logos/CA logos/Products phtotos/conditioner new photo.png"},
     "hair-balm": {"name": "CA Natural Anti-Dandruff Hair Balm", "unit_amount": 1000, "image": "ca-logos/CA logos/Products phtotos/hair balm.png"},
 }
 
