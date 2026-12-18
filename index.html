@@ -491,91 +491,152 @@
       color: var(--white);
     }
 
-    .special {
-      min-height: 760px;
-      display: grid;
-      place-items: center;
-      color: var(--white);
-      background:
-        radial-gradient(circle at 72% 18%, rgba(196, 155, 79, 0.28), transparent 30%),
-        linear-gradient(135deg, #07150f 0%, #163426 50%, #09110d 100%);
+    .section.special {
+      --champagne: #f4d597;
+      isolation: isolate;
       overflow: hidden;
-    }
-
-    .special::before {
-      content: "";
-      position: absolute;
-      width: min(62vw, 760px);
-      aspect-ratio: 1;
-      right: -16vw;
-      bottom: -24vw;
-      border: 1px solid rgba(196, 155, 79, 0.3);
-      border-radius: 50%;
-      box-shadow: inset 0 0 80px rgba(196, 155, 79, 0.08);
+      padding: clamp(60px, 7vw, 104px) 6vw;
+      background: radial-gradient(ellipse at 80% 20%, #972137, transparent 62%),
+                  linear-gradient(120deg, #490b19, #731326 60%, #420814);
+      color: var(--cream);
     }
 
     .special-inner {
-      position: relative;
-      z-index: 2;
-      width: min(1020px, 100%);
-      text-align: center;
-    }
-
-    .limited-badge {
-      display: inline-flex;
-      margin-bottom: 24px;
-      padding: 10px 14px;
-      border: 1px solid rgba(196, 155, 79, 0.58);
-      border-radius: 999px;
-      color: #f5d58e;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      font-size: 0.78rem;
-    }
-
-    .special h2 {
-      font-size: clamp(2.4rem, 5vw, 4.8rem);
-      line-height: 1.05;
-      text-wrap: balance;
-      margin: 0 0 clamp(26px, 4vw, 48px);
-    }
-
-    .holiday-gallery {
+      max-width: 1160px;
+      margin-inline: auto;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(16px, 2vw, 28px);
+      grid-template-columns: minmax(0, 1fr) minmax(0, .97fr);
+      grid-template-areas: "intro photo" "details photo";
+      column-gap: clamp(36px, 6vw, 94px);
+      row-gap: 26px;
+      align-content: center;
     }
 
-    .holiday-gallery img {
-      display: block;
+    .special-intro { grid-area: intro; align-self: end; }
+    .special-details { grid-area: details; align-self: start; }
+    .special .limited-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: clamp(.66rem, 1.1vw, .78rem);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 700;
+      color: var(--champagne);
+    }
+    .special .limited-badge::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: currentColor;
+    }
+    .special h2 {
+      font-size: clamp(2.7rem, 5.3vw, 4.75rem);
+      line-height: 1.04;
+      margin: 18px 0;
+      color: var(--cream);
+    }
+    .special p {
+      margin: 0;
+      max-width: 46ch;
+      font-size: clamp(.96rem, 1.3vw, 1.07rem);
+      line-height: 1.6;
+    }
+    .special .gift-photo {
+      grid-area: photo;
+      align-self: center;
       width: 100%;
       height: auto;
       object-fit: contain;
-      box-shadow: 0 14px 38px rgba(0, 0, 0, .22);
+      border-radius: 12px;
+      outline: 1px solid rgba(244, 213, 151, .55);
+      outline-offset: 6px;
+      box-shadow: 0 24px 56px #27000e66;
     }
-
-    @media (max-width: 720px) {
-      .holiday-gallery { grid-template-columns: 1fr; }
+    .special h3 {
+      color: var(--champagne);
+      font-size: 1.65rem;
+      line-height: 1.2;
+      letter-spacing: 0;
     }
-
+    .special ul {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 24px;
+      display: grid;
+      gap: 10px;
+    }
+    .special li { display: flex; align-items: center; gap: 14px; }
+    .special li svg { width: 24px; height: 24px; color: var(--champagne); flex: none; }
+    .special .gift-note { font-size: .93rem; color: #f8e1d7; }
     .special-actions {
       display: flex;
-      justify-content: center;
-      gap: 14px;
+      align-items: center;
+      gap: 16px 24px;
       flex-wrap: wrap;
-      margin-top: 34px;
+      margin-top: 18px;
     }
-
-    .button.gold {
-      background: var(--gold);
-      color: #171105;
+    .special .gold {
+      background: var(--champagne);
+      color: #481020;
+      min-height: 50px;
+      box-shadow: 0 8px 24px #30041040;
     }
+    .special .gold:hover { background: var(--cream); }
+    .special .explore {
+      color: var(--cream);
+      font-weight: 600;
+      padding-block: 10px;
+      border-bottom: 1px solid var(--champagne);
+    }
+    .special a:focus-visible { outline: 2px solid white !important; outline-offset: 5px; }
 
-    .button.ghost {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      box-shadow: none;
+    .special .snowfall {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      container-type: size;
+      pointer-events: none;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, black, #0004 10%, #0004 42%, black 51%);
+    }
+    .snowfall span {
+      position: absolute;
+      top: -24px;
+      color: white;
+      line-height: 1;
+      animation: holiday-fall linear infinite paused;
+    }
+    .snowfall.active span { animation-play-state: running; }
+    @keyframes holiday-fall {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      35% { transform: translate(15px, calc(35cqh + 16.8px)) rotate(55deg); }
+      70% { transform: translate(-9px, calc(70cqh + 33.6px)) rotate(120deg); }
+      100% { transform: translate(10px, calc(100cqh + 48px)) rotate(170deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .special .snowfall { display: none; }
+      .special .gold { transition: none; transform: none; }
+    }
+    @media (min-width: 761px) and (max-width: 880px) {
+      .special-actions { gap: 16px; font-size: .9rem; }
+      .special .gold { padding-inline: 16px; }
+    }
+    @media (max-width: 760px) {
+      .special-inner {
+        max-width: 480px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "intro" "photo" "details";
+        row-gap: 34px;
+        text-align: center;
+      }
+      .special .limited-badge, .special-actions { justify-content: center; }
+      .special .limited-badge::before { display: none; }
+      .special h2 { font-size: clamp(2.1rem, 9vw, 3.6rem); }
+      .special p { margin-inline: auto; }
+      .special .gift-photo { width: 96%; justify-self: center; }
+      .special ul { width: fit-content; margin-inline: auto; text-align: left; }
+      .special .snowfall { mask-image: linear-gradient(90deg, black, #0004 18% 82%, black); }
     }
 
     .testimonials {
@@ -1306,19 +1367,44 @@
       </div>
     </section>
 
-    <section class="section special" id="special">
-      <div class="special-inner reveal">
-        <span class="limited-badge">Limited Edition</span>
-        <h2>Christmas Special – December 2026</h2>
-        <div class="holiday-gallery">
-          <img src="static/christmas-2026/gift-sets.png" width="1080" height="1080" loading="lazy"
-               alt="CA Natural holiday gift sets wrapped with festive ribbons." />
-          <img src="static/christmas-2026/set-contents.png" width="1080" height="1080" loading="lazy"
-               alt="Each Christmas set includes one natural shampoo, one handmade soap and a little extra surprise gift. Message us to order." />
+    <section class="section special" id="special" aria-labelledby="christmas-title">
+      <div class="snowfall" aria-hidden="true"></div>
+      <div class="special-inner">
+        <div class="special-intro">
+          <span class="limited-badge">Limited Edition · December 2026</span>
+          <h2 id="christmas-title">Christmas Special</h2>
+          <p>This season, give the gift of natural care with our new CA Natural Christmas gift sets.</p>
         </div>
-        <div class="special-actions">
-          <a class="button gold" href="https://wa.me/message/3ELEOPEEFDY4J1?src=qr" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
-          <a class="button ghost" href="#products">Explore</a>
+        <img class="gift-photo" src="static/christmas-2026/gift-sets.png" width="1080" height="1080"
+             loading="lazy" alt="Holiday gift sets are here! CA Natural gift sets wrapped with festive ribbons." />
+        <div class="special-details">
+          <h3>Each set includes:</h3>
+          <ul>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                <path d="M9 6V2h6v4M9 6h6l2 3v12H7V9zM7 11h10M7 17h10"/>
+              </svg>
+              1 natural shampoo
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="10" width="20" height="11" rx="5"/><path d="M7 15.5h10" stroke-linecap="round"/>
+                <circle cx="9" cy="5" r="2.5"/><circle cx="16" cy="6" r="1.5"/>
+              </svg>
+              1 handmade soap
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                <path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C1 8 7-4 12 8c5-12 11 0 0 0Z"/>
+              </svg>
+              A little extra surprise gift
+            </li>
+          </ul>
+          <p class="gift-note">Ready to start gifting? Send us a message to get yours!</p>
+          <div class="special-actions">
+            <a class="button gold" href="https://wa.me/message/3ELEOPEEFDY4J1?src=qr" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+            <a class="explore" href="#products">Explore</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1381,6 +1467,37 @@
   </footer>
 
   <script>
+    // Only animate while the holiday banner is visible and motion is allowed.
+    function setupHolidaySnow() {
+      const layer = document.querySelector("#special .snowfall");
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      function populate() {
+        layer.replaceChildren();
+        if (motion.matches) return;
+        const count = layer.clientWidth < 760 ? 30 : 56;
+        const flakes = document.createDocumentFragment();
+        for (let i = 0; i < count; i++) {
+          const flake = document.createElement("span");
+          const duration = 12 + Math.random() * 16;
+          const crystal = i % 4 === 0;
+          flake.textContent = crystal ? "❄︎" : "•";
+          flake.style.left = ((i + Math.random()) / count * 100) + "%";
+          flake.style.fontSize = ((crystal ? 10 : 5) + Math.random() * 8) + "px";
+          flake.style.opacity = 0.35 + Math.random() * 0.5;
+          flake.style.animationDuration = duration + "s";
+          flake.style.animationDelay = -Math.random() * duration + "s";
+          flakes.append(flake);
+        }
+        layer.append(flakes);
+      }
+      populate();
+      motion.addEventListener("change", populate);
+      new IntersectionObserver(([entry]) => {
+        layer.classList.toggle("active", entry.isIntersecting);
+      }).observe(layer);
+    }
+    setupHolidaySnow();
+
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
