@@ -644,13 +644,13 @@
     }
 
     .section.social-follow {
-      padding: clamp(56px, 7vw, 96px) 5vw;
-      background: linear-gradient(155deg, #eef2e5, var(--cream) 58%, var(--linen));
-      border-top: 1px solid rgba(49, 68, 53, .1);
+      padding: clamp(48px, 6vw, 84px) 0;
     }
 
+    .social-follow .section-heading p { color: rgba(251, 247, 239, .82); }
     .social-follow .section-heading { margin-bottom: 36px; }
     .social-follow h2 {
+      color: var(--cream);
       font-size: clamp(2.6rem, 5vw, 5rem);
       text-wrap: balance;
     }
@@ -668,7 +668,7 @@
       align-items: center;
       grid-template-rows: clamp(76px, 10vw, 96px) auto;
       gap: 12px;
-      color: var(--forest);
+      color: var(--cream);
       font-size: clamp(.8rem, 2vw, 1rem);
       font-weight: 700;
     }
@@ -692,7 +692,7 @@
     }
 
     .network-links a:focus-visible .network-mark {
-      outline: 2px solid var(--forest);
+      outline: 2px solid var(--gold);
       outline-offset: 5px;
     }
 
@@ -704,12 +704,14 @@
     }
 
     .site-footer {
-      padding: 44px 6vw;
+      padding: 0 6vw;
       background: var(--forest);
       color: rgba(255, 255, 255, 0.72);
     }
 
     .footer-inner {
+      padding: 24px 0;
+      border-top: 1px solid rgba(251, 247, 239, .18);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -734,28 +736,9 @@
       object-fit: cover;
     }
 
-    .footer-links,
-    .social-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .social-links a {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 50%;
-    }
-
     .tagline {
-      width: 100%;
-      margin: 22px 0 0;
-      color: rgba(255, 255, 255, 0.5);
+      margin: 0;
+      color: rgba(251, 247, 239, .76);
     }
 
     .reveal {
@@ -1122,7 +1105,8 @@
       }
 
       .footer-inner {
-        align-items: flex-start;
+        align-items: center;
+        gap: 12px;
         flex-direction: column;
       }
     }
@@ -1367,7 +1351,9 @@
         <button class="circle-button" type="button" data-scroll="1" aria-label="Next testimonial">›</button>
       </div>
     </section>
+  </main>
 
+  <footer class="site-footer">
     <section class="section social-follow" id="social" aria-labelledby="social-title">
       <div class="section-heading">
         <h2 id="social-title">Follow Our Social Media</h2>
@@ -1388,21 +1374,8 @@
         </a>
       </div>
     </section>
-  </main>
-
-  <footer class="site-footer">
     <div class="footer-inner">
       <a class="footer-logo" href="#home"><img src="static/ca-logos/CA logos/ca-natural-logo.png" alt="CA Natural logo" />CA Natural</a>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="#about">About</a>
-        <a href="#products">Products</a>
-        <a href="#reviews">Reviews</a>
-      </nav>
-      <div class="social-links" aria-label="Social links">
-        <a href="https://www.instagram.com/canatural?lqvp=OXJ6MWVidTZyZGc4" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
-        <a href="https://www.facebook.com/share/1U5GJcE5ph/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
-        <a href="https://www.tiktok.com/@ca.natural?_r=1&amp;_t=ZP-9CJzIFR1KX9" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TT</a>
-      </div>
       <p class="tagline">Natural care. Real results.</p>
     </div>
   </footer>
