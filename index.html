@@ -284,8 +284,7 @@
       filter: blur(4px);
     }
 
-    .about h2,
-    .special h2 {
+    .about h2 {
       font-size: clamp(3.4rem, 7vw, 7rem);
     }
 
@@ -519,6 +518,7 @@
       position: relative;
       z-index: 2;
       width: min(1020px, 100%);
+      text-align: center;
     }
 
     .limited-badge {
@@ -534,15 +534,34 @@
       font-size: 0.78rem;
     }
 
-    .special p {
-      max-width: 620px;
-      color: rgba(255, 255, 255, 0.72);
-      font-size: clamp(1.05rem, 1.5vw, 1.25rem);
-      line-height: 1.7;
+    .special h2 {
+      font-size: clamp(2.4rem, 5vw, 4.8rem);
+      line-height: 1.05;
+      text-wrap: balance;
+      margin: 0 0 clamp(26px, 4vw, 48px);
+    }
+
+    .holiday-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(16px, 2vw, 28px);
+    }
+
+    .holiday-gallery img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, .22);
+    }
+
+    @media (max-width: 720px) {
+      .holiday-gallery { grid-template-columns: 1fr; }
     }
 
     .special-actions {
       display: flex;
+      justify-content: center;
       gap: 14px;
       flex-wrap: wrap;
       margin-top: 34px;
@@ -1200,6 +1219,19 @@
           </div>
         </article>
 
+        <article class="product-card conditioner reveal" data-sku="conditioner">
+          <div class="product-media"><img src="static/ca-logos/CA logos/Products phtotos/conditioner white background.png" alt="CA Natural Honey Conditioner product photo" /></div>
+          <div class="product-content">
+            <div class="product-topline"><h3>CA Natural Honey Conditioner</h3><span class="price">$14.00</span></div>
+            <p class="description">500 mL · Enriched with honey, argan oil, vitamin E, and lavender. Deeply hydrates and nourishes hair, helps reduce breakage, and restores natural softness and shine. Free of sulfates, parabens, and silicones.</p>
+            <ul class="benefits"><li>hydration</li><li>smoothness</li><li>easy styling</li></ul>
+            <button class="button light" type="button" onclick="addToCart('conditioner')">
+            Add to Cart
+            </button>
+
+          </div>
+        </article>
+
         <article class="product-card soap reveal">
           <div class="product-media"><img src="static/ca-logos/CA logos/Products phtotos/soaps.png" alt="CA Natural Handmade Soaps product photo" /></div>
           <div class="product-content">
@@ -1213,19 +1245,6 @@
             <button class="button light" type="button" onclick="addSoapToCart()">
               Add to Cart
             </button>
-          </div>
-        </article>
-
-        <article class="product-card conditioner reveal" data-sku="conditioner">
-          <div class="product-media"><img src="static/ca-logos/CA logos/Products phtotos/conditioner white background.png" alt="CA Natural Honey Conditioner product photo" /></div>
-          <div class="product-content">
-            <div class="product-topline"><h3>CA Natural Honey Conditioner</h3><span class="price">$14.00</span></div>
-            <p class="description">500 mL</p>
-            <ul class="benefits"><li>hydration</li><li>smoothness</li><li>easy styling</li></ul>
-            <button class="button light" type="button" onclick="addToCart('conditioner')">
-            Add to Cart
-            </button>
-
           </div>
         </article>
 
@@ -1246,10 +1265,15 @@
     <section class="section special" id="special">
       <div class="special-inner reveal">
         <span class="limited-badge">Limited Edition</span>
-        <h2>Seasonal botanicals, made in small batches.</h2>
-        <p>A dramatic collection of limited care rituals featuring richer natural oils, warm aromatic blends, and special ingredient stories released throughout the year.</p>
+        <h2>Christmas Special – December 2026</h2>
+        <div class="holiday-gallery">
+          <img src="static/christmas-2026/gift-sets.png" width="1080" height="1080" loading="lazy"
+               alt="CA Natural holiday gift sets wrapped with festive ribbons." />
+          <img src="static/christmas-2026/set-contents.png" width="1080" height="1080" loading="lazy"
+               alt="Each Christmas set includes one natural shampoo, one handmade soap and a little extra surprise gift. Message us to order." />
+        </div>
         <div class="special-actions">
-          <a class="button gold" href="#special">Notify Me</a>
+          <a class="button gold" href="https://wa.me/message/3ELEOPEEFDY4J1?src=qr" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
           <a class="button ghost" href="#products">Explore</a>
         </div>
       </div>
