@@ -53,10 +53,12 @@
       position: fixed;
       inset: 18px 24px auto;
       z-index: 20;
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      max-width: 1120px;
+      margin-inline: auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 24px;
+      gap: 16px;
       padding: 12px 18px;
       border: 1px solid rgba(255, 255, 255, 0.55);
       border-radius: 999px;
@@ -64,6 +66,16 @@
       box-shadow: 0 18px 40px rgba(16, 38, 27, 0.1);
       backdrop-filter: blur(22px);
     }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-self: end;
+      gap: 10px;
+    }
+    .brand-lockup { justify-self: start; }
+    .nav-links a { padding-block: 10px; }
+    section[id] { scroll-margin-top: 92px; }
 
     .brand-lockup {
       display: flex;
@@ -84,7 +96,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: clamp(16px, 2vw, 26px);
       color: rgba(23, 32, 24, 0.72);
       font-size: 0.88rem;
       font-weight: 600;
@@ -323,7 +335,6 @@
     }
 
     .product-card,
-    .merch-card,
     .testimonial-card {
       position: relative;
       overflow: hidden;
@@ -335,7 +346,6 @@
     }
 
     .product-card:hover,
-    .merch-card:hover,
     .testimonial-card:hover {
       transform: translateY(-8px);
       box-shadow: 0 28px 70px rgba(49, 68, 53, 0.18);
@@ -389,7 +399,14 @@
       mix-blend-mode: normal;
     }
 
+    .product-card, .product-content {
+      display: flex;
+      flex-direction: column;
+    }
+    .product-content > .button { margin-top: auto; }
+    .product-content > .soap-select { align-self: start; }
     .product-content {
+      flex: 1;
       padding: 24px;
     }
 
@@ -401,8 +418,7 @@
       margin-bottom: 12px;
     }
 
-    .product-card h3,
-    .merch-card h3 {
+    .product-card h3 {
       font-family: "DM Sans", system-ui, sans-serif;
       font-size: 1.08rem;
       line-height: 1.2;
@@ -474,117 +490,6 @@
     .button.light:hover {
       background: var(--forest);
       color: var(--white);
-    }
-
-    .merch {
-      background:
-        radial-gradient(circle at 88% 10%, rgba(196, 155, 79, 0.2), transparent 26%),
-        linear-gradient(180deg, #f9f4eb, var(--cream));
-    }
-
-    .merch-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .merch-card {
-      min-height: 430px;
-      display: flex;
-      flex-direction: column;
-      justify-content: end;
-      padding: 28px;
-      background: var(--white);
-    }
-
-    .mockup {
-      position: absolute;
-      inset: 28px 28px 120px;
-      display: grid;
-      place-items: center;
-      color: rgba(16, 38, 27, 0.16);
-      font-size: 8rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, rgba(238, 229, 213, 0.75), rgba(200, 216, 170, 0.48));
-    }
-
-    .shirt-carousel,
-    .hat-carousel {
-      position: absolute;
-      top: 20px;
-      left: 18px;
-      right: 18px;
-      height: 292px;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border-radius: 8px;
-      background:
-        radial-gradient(circle at 50% 34%, rgba(255, 255, 255, 0.9), transparent 42%),
-        linear-gradient(135deg, rgba(238, 229, 213, 0.78), rgba(200, 216, 170, 0.42));
-    }
-
-    .shirt-carousel::after,
-    .hat-carousel::after {
-      content: "";
-      position: absolute;
-      inset: 10px;
-      border: 1px solid rgba(49, 68, 53, 0.08);
-      border-radius: 8px;
-      pointer-events: none;
-    }
-
-    .shirt-carousel img,
-    .hat-carousel img {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      display: block;
-      border-radius: 6px;
-      filter: drop-shadow(0 24px 30px rgba(16, 38, 27, 0.18));
-      transform: scale(0.985) translateY(4px);
-      opacity: 0;
-      animation: shirtSwap 6s ease-in-out infinite;
-    }
-
-    .shirt-carousel img:first-child {
-      animation-name: shirtFront;
-    }
-
-    .shirt-carousel img:last-child {
-      animation-name: shirtBack;
-    }
-
-    .hat-carousel img {
-      animation: hatSwap 9s ease-in-out infinite;
-    }
-
-    .hat-carousel img:nth-child(2) {
-      animation-delay: -6s;
-    }
-
-    .hat-carousel img:nth-child(3) {
-      animation-delay: -3s;
-    }
-
-    .badge {
-      position: absolute;
-      top: 22px;
-      right: 22px;
-      z-index: 2;
-      padding: 9px 12px;
-      border-radius: 999px;
-      background: var(--forest);
-      color: var(--white);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
     }
 
     .special {
@@ -794,52 +699,6 @@
       }
     }
 
-    @keyframes shirtFront {
-      0%, 42% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
-      50%, 92% {
-        opacity: 0;
-        transform: scale(0.985) translateY(4px);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
-    }
-
-    @keyframes shirtBack {
-      0%, 42% {
-        opacity: 0;
-        transform: scale(0.985) translateY(4px);
-      }
-      50%, 92% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
-      100% {
-        opacity: 0;
-        transform: scale(0.985) translateY(4px);
-      }
-    }
-
-    @keyframes hatSwap {
-      0%, 27% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
-      34%, 94% {
-        opacity: 0;
-        transform: scale(0.985) translateY(4px);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
-    }
-    /* cart code */
-
     .cart-button {
       position: relative;
       width: 44px;
@@ -859,8 +718,30 @@
     }
 
     #checkoutButton:disabled { opacity: .55; cursor: not-allowed; }
-    #checkoutMessage { font-size: .9rem; line-height: 1.5; }
-    #checkoutMessage:empty { display: none; }
+    #checkoutMessage {
+      margin: 14px 0 10px;
+      font-size: .9rem;
+      line-height: 1.5;
+      color: var(--forest);
+    }
+    .whatsapp-qr {
+      display: block;
+      width: min(208px, 100%);
+      aspect-ratio: 1;
+      margin-inline: auto;
+      overflow: hidden;
+      background: white;
+      border-radius: 12px;
+    }
+    /* Frame the original 590 x 1280 WhatsApp screenshot with a white quiet zone. */
+    .whatsapp-qr img {
+      display: block;
+      width: 184.375%;
+      max-width: none;
+      height: auto;
+      transform: translate(-22.88%, -37.58%);
+    }
+    .whatsapp-qr:focus-visible { outline: 2px solid var(--forest) !important; }
     .cart-count {
       position: absolute;
       top: 1px;
@@ -884,6 +765,9 @@
       right: 0;
       width: min(420px, 92vw);
       height: 100vh;
+      height: 100dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
       z-index: 100;
       display: flex;
       flex-direction: column;
@@ -891,8 +775,7 @@
       color: var(--forest);
       box-shadow: -20px 0 60px rgba(16, 38, 27, 0.2);
       transform: translateX(100%);
-      opacity: 0.98;
-      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease;
+      transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
     }
     
     .cart-panel.open {
@@ -952,8 +835,7 @@
     }
 
     .cart-items {
-      flex: 1;
-      overflow-y: auto;
+      flex: 1 0 auto;
       padding: 24px 26px;
     }
 
@@ -1068,9 +950,8 @@
   
 
     @media (max-width: 1080px) {
-      .nav-links {
-        display: none;
-      }
+      .brand-lockup span { display: none; }
+      .site-header { inset-inline: 14px; }
 
       .hero-content {
         display: block;
@@ -1100,6 +981,8 @@
         display: none;
       }
 
+      section[id] { scroll-margin-top: 110px; }
+
       .section {
         padding: 82px 22px;
       }
@@ -1121,28 +1004,12 @@
         width: min(370px, 78vw);
       }
 
-      .shirt-carousel,
-      .hat-carousel {
-        top: 18px;
-        left: 16px;
-        right: 16px;
-        height: 276px;
-        padding: 0;
-      }
-
-      .shirt-carousel img,
-      .hat-carousel img {
-        width: 100%;
-        height: 100%;
-      }
-
       .about {
         grid-template-columns: 1fr;
         min-height: auto;
       }
 
       .product-grid,
-      .merch-grid,
       .testimonial-track {
         grid-template-columns: 1fr;
       }
@@ -1181,40 +1048,28 @@
       }
     }
 
-    .login-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 18px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 999px;
-      color: inherit;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      transition: all 0.25s ease;
-
+    @media (max-width: 680px) {
+      .site-header {
+        grid-template-columns: 1fr auto;
+        gap: 0;
+        padding: 6px 14px 2px;
+        border-radius: 28px;
+      }
+      .nav-links {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        justify-content: center;
+        gap: clamp(10px, 4vw, 22px);
+        font-size: .8rem;
+      }
+      .brand-lockup span { display: inline; }
     }
-
-    .login-button:hover {
-      background: var(--forest);
-      border-color: var(--ink);
-      color: #ffffff;
-      box-shadow: 
-          0 0 10px rgba(34, 139, 34, 0.55)
-          0 0 22px rgba(34, 139, 34, 0.30);
-          
-      transform: translateY(-1px);
+    @media (max-width: 390px) {
+      .brand-lockup span { display: none; }
     }
+    .cart-header, .cart-footer { flex-shrink: 0; }
+    .cart-header { position: sticky; top: 0; background: var(--cream); z-index: 1; }
 
-    .login-button:active {
-      background: var(--forest);
-      border-color: var(--ink);
-      color: #ffffff;
-      box-shadow:
-          0 0 8px rgba(34, 139, 34, 0.7);
-      transform: translateY(0);
-    }
     button,
     a,
     input,
@@ -1258,18 +1113,16 @@
     <nav class="nav-links" aria-label="Primary navigation">
       <a href="#about">About</a>
       <a href="#products">Products</a>
-      <a href="#merch">Merch</a>
       <a href="#special">Limited</a>
       <a href="#reviews">Reviews</a>
     </nav>
-    <a class="nav-cta" href="#products">Shop</a>
-    <a class="login-button" href="/login/">Login</a>
-
+    <div class="header-actions">
+      <a class="nav-cta" href="#products">Shop</a>
     <button class="cart-button" type="button" aria-label="Open shopping cart" onclick="openCart()">
       <span class="cart-icon">🛒</span>
       <span class="cart-count">0</span>
     </button>
-
+    </div>
   </header>
 
   <div class="cart-panel" id="cartPanel">
@@ -1288,8 +1141,12 @@
       <strong id="cartTotal">$0</strong>
   </div>
 
-  <button class="button" id="checkoutButton" type="button" onclick="startCheckout()" disabled>Checkout</button>
-  <p id="checkoutMessage" role="status" aria-live="polite"></p>
+  <button class="button" id="checkoutButton" type="button" disabled>Checkout</button>
+  <p id="checkoutMessage">Online checkout is not available yet. To place an order or request more information, please scan the QR code below to contact us directly through WhatsApp.</p>
+  <a class="whatsapp-qr" href="https://wa.me/message/3ELEOPEEFDY4J1?src=qr" target="_blank" rel="noopener noreferrer" aria-label="Contact CA Natural on WhatsApp">
+    <img src="/static/store/whatsapp.jpg" width="590" height="1280" alt="CA Natural WhatsApp Business QR code">
+  </a>
+  <p id="checkoutStatus" role="status" aria-live="polite"></p>
   <input type="hidden" id="checkoutCsrf" value="{{ csrf_token }}">
     </div>
   </div>
@@ -1363,7 +1220,7 @@
           <div class="product-media"><img src="static/ca-logos/CA logos/Products phtotos/conditioner white background.png" alt="CA Natural Honey Conditioner product photo" /></div>
           <div class="product-content">
             <div class="product-topline"><h3>CA Natural Honey Conditioner</h3><span class="price">$14.00</span></div>
-            <p class="description">500 mL · Honey, argan oil, vitamin E, and lavender deeply nourish hair, restore softness and shine, and help reduce breakage.</p>
+            <p class="description">500 mL</p>
             <ul class="benefits"><li>hydration</li><li>smoothness</li><li>easy styling</li></ul>
             <button class="button light" type="button" onclick="addToCart('conditioner')">
             Add to Cart
@@ -1382,41 +1239,6 @@
               Add to cart
             </button>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section merch" id="merch">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Wear the ritual</p>
-        <h2>Merchandise</h2>
-        <p>Minimal branded pieces for the CA Natural community, styled with the same fresh, confident feel as the care line.</p>
-      </div>
-      <div class="merch-grid">
-        <article class="merch-card tshirts reveal">
-          <span class="badge">Coming Soon</span>
-          <div class="shirt-carousel" aria-label="CA Natural T-shirt front and back preview">
-            <img src="static/ca-logos/CA logos/Merchandise/CA Natural T shirt front1.png" alt="CA Natural T-shirt front" />
-            <img src="static/ca-logos/CA logos/Merchandise/CA natural  Tshirt back 1.png" alt="CA Natural T-shirt back" />
-          </div>
-          <h3>T-shirts</h3>
-          <p class="description">Soft cotton essentials with crisp CA Natural branding.</p>
-        </article>
-        <article class="merch-card hats reveal">
-          <span class="badge">Shop</span>
-          <div class="hat-carousel" aria-label="CA Natural hats preview">
-            <img src="static/ca-logos/CA logos/CA brown hat.png" alt="CA Natural brown hat" />
-            <img src="static/ca-logos/CA logos/CA natural green hat.png" alt="CA Natural green hat" />
-            <img src="static/ca-logos/CA logos/CA Natural beach had.png" alt="CA Natural beach hat" />
-          </div>
-          <h3>Caps / Hats</h3>
-          <p class="description">Clean everyday headwear in warm neutral tones.</p>
-        </article>
-        <article class="merch-card reveal">
-          <span class="badge">Coming Soon</span>
-          <div class="mockup">CA</div>
-          <h3>Stickers</h3>
-          <p class="description">Small brand marks for bottles, mirrors, journals, and kits.</p>
         </article>
       </div>
     </section>
@@ -1469,7 +1291,6 @@
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="#about">About</a>
         <a href="#products">Products</a>
-        <a href="#merch">Merchandise</a>
         <a href="#reviews">Reviews</a>
       </nav>
       <div class="social-links" aria-label="Social links">

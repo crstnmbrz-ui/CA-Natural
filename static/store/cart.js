@@ -121,20 +121,20 @@ function renderCart() {
   }
   document.querySelector(".cart-count").textContent = count;
   document.getElementById("cartTotal").textContent = money(total);
-  document.getElementById("checkoutButton").disabled = !serverCatalog || !cart.length || checkoutBusy;
-  if (!serverCatalog) {
-    document.getElementById("checkoutMessage").textContent =
-      cart.length ? "Online checkout is not available yet." : "";
-  }
+
 }
 
-function openCart() { document.getElementById("cartPanel").classList.add("open"); }
+function openCart() {
+  const panel = document.getElementById("cartPanel");
+  panel.scrollTop = 0;
+  panel.classList.add("open");
+}
 function closeCart() { document.getElementById("cartPanel").classList.remove("open"); }
 
 async function startCheckout() {
-  if (!serverCatalog || !cart.length || checkoutBusy) return;
+  if (!serverCatalog || document.getElementById("checkoutButton").disabled || !cart.length || checkoutBusy) return;
   checkoutBusy = true;
-  const message = document.getElementById("checkoutMessage");
+  const message = document.getElementById("checkoutStatus");
   const button = document.getElementById("checkoutButton");
   message.textContent = "Opening secure checkout…";
   button.textContent = "Please wait…";
@@ -172,7 +172,7 @@ async function startCheckout() {
 
 if (new URLSearchParams(location.search).get("checkout") === "cancelled") {
   // Returning from Stripe does not mark an order paid or discard the cart.
-  document.getElementById("checkoutMessage").textContent = "Checkout was cancelled. Your cart is still here.";
+  document.getElementById("checkoutStatus").textContent = "Checkout was cancelled. Your cart is still here.";
   openCart();
 }
 renderCart();
