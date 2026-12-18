@@ -643,6 +643,66 @@
       cursor: pointer;
     }
 
+    .section.social-follow {
+      padding: clamp(56px, 7vw, 96px) 5vw;
+      background: linear-gradient(155deg, #eef2e5, var(--cream) 58%, var(--linen));
+      border-top: 1px solid rgba(49, 68, 53, .1);
+    }
+
+    .social-follow .section-heading { margin-bottom: 36px; }
+    .social-follow h2 {
+      font-size: clamp(2.6rem, 5vw, 5rem);
+      text-wrap: balance;
+    }
+
+    .network-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 490px;
+      margin: auto;
+    }
+
+    .network-links a {
+      display: grid;
+      justify-items: center;
+      align-items: center;
+      grid-template-rows: clamp(76px, 10vw, 96px) auto;
+      gap: 12px;
+      color: var(--forest);
+      font-size: clamp(.8rem, 2vw, 1rem);
+      font-weight: 700;
+    }
+
+    .network-mark {
+      display: grid;
+      place-items: center;
+      width: clamp(60px, 8vw, 78px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 1px solid rgba(49, 68, 53, .22);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .network-mark img { width: 46%; height: auto; }
+    .network-links a:first-child .network-mark {
+      width: clamp(70px, 9vw, 90px);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(196, 155, 79, .14);
+    }
+
+    .network-links a:focus-visible .network-mark {
+      outline: 2px solid var(--forest);
+      outline-offset: 5px;
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .network-links a:hover .network-mark {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(16, 38, 27, .15);
+      }
+    }
+
     .site-footer {
       padding: 44px 6vw;
       background: var(--forest);
@@ -1307,6 +1367,27 @@
         <button class="circle-button" type="button" data-scroll="1" aria-label="Next testimonial">›</button>
       </div>
     </section>
+
+    <section class="section social-follow" id="social" aria-labelledby="social-title">
+      <div class="section-heading">
+        <h2 id="social-title">Follow Our Social Media</h2>
+        <p>Stay connected with CA Natural! Follow us for the latest product launches, exclusive promotions, special editions, and exciting updates.</p>
+      </div>
+      <div class="network-links">
+        <a href="https://www.instagram.com/canatural?lqvp=OXJ6MWVidTZyZGc4" target="_blank" rel="noopener noreferrer">
+          <span class="network-mark"><img src="static/social/instagram.svg" alt="" width="36" height="36"></span>
+          Instagram
+        </a>
+        <a href="https://www.facebook.com/share/1U5GJcE5ph/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+          <span class="network-mark"><img src="static/social/facebook.svg" alt="" width="36" height="36"></span>
+          Facebook
+        </a>
+        <a href="https://www.tiktok.com/@ca.natural?_r=1&amp;_t=ZP-9CJzIFR1KX9" target="_blank" rel="noopener noreferrer">
+          <span class="network-mark"><img src="static/social/tiktok.svg" alt="" width="36" height="36"></span>
+          TikTok
+        </a>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -1318,9 +1399,9 @@
         <a href="#reviews">Reviews</a>
       </nav>
       <div class="social-links" aria-label="Social links">
-        <a href="#" aria-label="Instagram">IG</a>
-        <a href="#" aria-label="Facebook">FB</a>
-        <a href="#" aria-label="TikTok">TT</a>
+        <a href="https://www.instagram.com/canatural?lqvp=OXJ6MWVidTZyZGc4" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+        <a href="https://www.facebook.com/share/1U5GJcE5ph/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
+        <a href="https://www.tiktok.com/@ca.natural?_r=1&amp;_t=ZP-9CJzIFR1KX9" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TT</a>
       </div>
       <p class="tagline">Natural care. Real results.</p>
     </div>
