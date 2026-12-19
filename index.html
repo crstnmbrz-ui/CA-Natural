@@ -644,13 +644,30 @@
     }
 
     .testimonial-track {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      display: flex;
       gap: 22px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      padding: 14px 0 26px;
+      overflow-anchor: none;
     }
 
-    .testimonial-card {
-      padding: 28px;
+    .testimonial-track .testimonial-card {
+      flex: 0 0 calc((100% - 44px) / 3);
+      min-width: 0;
+      padding: clamp(20px, 2vw, 30px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-radius: 18px;
+      box-shadow: 0 9px 22px rgba(49, 68, 53, .08);
+    }
+    @media (max-width: 1080px) {
+      .testimonial-track .testimonial-card { flex-basis: calc(50% - 11px); }
+    }
+    @media (max-width: 680px) {
+      .testimonial-track .testimonial-card { flex-basis: 100%; }
     }
 
     .stars {
@@ -663,8 +680,8 @@
       margin: 22px 0;
       color: var(--forest);
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(1.55rem, 2vw, 2.1rem);
-      line-height: 1.08;
+      font-size: clamp(1.3rem, 1.65vw, 1.65rem);
+      line-height: 1.24;
     }
 
     .customer {
@@ -687,11 +704,18 @@
     }
 
     .carousel-controls {
-      display: none;
+      display: flex;
       justify-content: center;
       gap: 10px;
       margin-top: 24px;
     }
+
+    #reviews :focus-visible {
+      outline: 2px solid var(--forest) !important;
+      outline-offset: 3px;
+    }
+    #reviews .circle-button:hover { background: var(--linen); }
+    #reviews .circle-button[hidden] { display: none; }
 
     .circle-button {
       width: 46px;
@@ -1132,8 +1156,7 @@
         min-height: auto;
       }
 
-      .product-grid,
-      .testimonial-track {
+      .product-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1147,22 +1170,6 @@
       .product-card.soap .product-media {
         width: min(86%, 300px);
         height: auto;
-      }
-
-      .testimonial-track {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        padding-bottom: 12px;
-      }
-
-      .testimonial-card {
-        min-width: 86vw;
-        scroll-snap-align: center;
-      }
-
-      .carousel-controls {
-        display: flex;
       }
 
       .footer-inner {
@@ -1415,25 +1422,42 @@
         <h2>Testimonials</h2>
         <p>Warm words from customers building healthier personal care habits with CA Natural.</p>
       </div>
-      <div class="testimonial-track" id="testimonialTrack">
-        <article class="testimonial-card reveal">
+      <div class="testimonial-track" id="testimonialTrack" tabindex="0" role="region" aria-label="Customer testimonials">
+        <article class="testimonial-card">
           <div class="stars">★★★★★</div>
           <blockquote>“My scalp feels calmer and my hair routine finally feels clean and simple.”</blockquote>
           <div class="customer"><span class="avatar">M</span> Maria R.</div>
         </article>
-        <article class="testimonial-card reveal">
+        <article class="testimonial-card">
           <div class="stars">★★★★★</div>
           <blockquote>“The shampoo gives my hair volume without making it feel heavy.”</blockquote>
           <div class="customer"><span class="avatar">J</span> Jordan P.</div>
         </article>
-        <article class="testimonial-card reveal">
+        <article class="testimonial-card">
           <div class="stars">★★★★★</div>
           <blockquote>“The soaps feel premium and gentle. The honey one is my favorite.”</blockquote>
           <div class="customer"><span class="avatar">A</span> Ana L.</div>
         </article>
+        <article class="testimonial-card" lang="es">
+          <blockquote>“La verdad, en lo personal, lo recomiendo 10/10. Yo lo empecé a usar en mi cabello y crece, pero sobre todo tiene un brillo muy bonito. ¡Muchas gracias! 🙌”</blockquote>
+          <div class="customer"><span class="avatar" aria-hidden="true">U</span> Uzknga Navarrete</div>
+        </article>
+        <article class="testimonial-card" lang="es">
+          <blockquote>“Quiero agradecer por este maravilloso champú artesanal. He notado una gran mejora: menos caída, más cabello y mis canas se ven más controladas. Definitivamente lo seguiré usando.”</blockquote>
+          <div class="customer"><span class="avatar" aria-hidden="true">J</span> José</div>
+        </article>
+        <article class="testimonial-card" lang="es">
+          <blockquote>“Muy recomendado. Lo he compartido con mi familia y les ha encantado el producto.”</blockquote>
+          <div class="customer"><span class="avatar" aria-hidden="true">D</span> Diana C.</div>
+        </article>
+        <article class="testimonial-card" lang="en">
+          <blockquote>“I feel my hair cleaner and fluffier. I recommend it.”</blockquote>
+          <div class="customer"><span class="avatar" aria-hidden="true">O</span> Octavio</div>
+        </article>
       </div>
       <div class="carousel-controls" aria-label="Testimonial carousel controls">
         <button class="circle-button" type="button" data-scroll="-1" aria-label="Previous testimonial">‹</button>
+        <button class="circle-button" type="button" id="reviewPause" aria-label="Pause testimonials">Ⅱ</button>
         <button class="circle-button" type="button" data-scroll="1" aria-label="Next testimonial">›</button>
       </div>
     </section>
@@ -1519,13 +1543,99 @@
       header.style.background = `rgba(251, 247, 239, ${0.78 + lift * 0.16})`;
     }, { passive: true });
 
-    const track = document.getElementById("testimonialTrack");
-    document.querySelectorAll("[data-scroll]").forEach((button) => {
-      button.addEventListener("click", () => {
-        const direction = Number(button.dataset.scroll);
-        track.scrollBy({ left: direction * track.clientWidth * 0.9, behavior: "smooth" });
+    function setupTestimonials() {
+      const track = document.getElementById("testimonialTrack");
+      const pause = document.getElementById("reviewPause");
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      const cards = Array.from(track.children);
+
+      // Keep the accessible originals between two identical visual buffers.
+      for (const side of ["before", "after"]) {
+        const copy = document.createDocumentFragment();
+        for (const card of cards) {
+          const clone = card.cloneNode(true);
+          clone.setAttribute("aria-hidden", "true");
+          copy.append(clone);
+        }
+        if (side === "before") track.prepend(copy);
+        else track.append(copy);
+      }
+
+      let span = 0, position = 0, frame = 0, last = 0;
+      let visible = false, paused = false, hovering = false, touching = false;
+      let timer;
+      function normalize(x) {
+        return span + ((x % span) + span) % span;
+      }
+      function measure() {
+        const fraction = span ? track.scrollLeft / span : 1;
+        span = cards[0].getBoundingClientRect().left - track.firstElementChild.getBoundingClientRect().left;
+        position = normalize(fraction * span);
+        track.scrollLeft = position;
+      }
+      measure();
+      new ResizeObserver(measure).observe(track);
+
+      function move(now) {
+        // Accumulate fractional pixels even on browsers that round scrollLeft.
+        position = normalize(position + Math.min(now - last, 64) * 0.024);
+        last = now;
+        track.scrollLeft = position;
+        frame = requestAnimationFrame(move);
+      }
+      function update() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        pause.hidden = reduced.matches;
+        if (!visible || reduced.matches || paused || hovering || touching || timer || track.matches(":focus-visible")) return;
+        position = track.scrollLeft;
+        last = performance.now();
+        frame = requestAnimationFrame(move);
+      }
+      function interact() {
+        clearTimeout(timer);
+        timer = setTimeout(() => { timer = null; update(); }, 2500);
+        update();
+      }
+      track.addEventListener("scroll", () => {
+        if (frame) return;
+        const x = track.scrollLeft;
+        if (x < span / 2 || x > span * 2.5) track.scrollLeft = normalize(x);
       });
-    });
+      track.addEventListener("pointerenter", e => {
+        hovering = e.pointerType === "mouse";
+        update();
+      });
+      track.addEventListener("pointerleave", () => { hovering = false; update(); });
+      track.addEventListener("touchstart", () => { touching = true; update(); }, {passive: true});
+      for (const event of ["touchend", "touchcancel"]) {
+        track.addEventListener(event, () => { touching = false; interact(); }, {passive: true});
+      }
+      track.addEventListener("wheel", interact, {passive: true});
+      track.addEventListener("keydown", interact);
+      track.addEventListener("focus", update);
+      track.addEventListener("blur", update);
+      pause.addEventListener("click", () => {
+        paused = !paused;
+        pause.textContent = paused ? "▶" : "Ⅱ";
+        pause.setAttribute("aria-label", paused ? "Play testimonials" : "Pause testimonials");
+        update();
+      });
+      document.querySelectorAll("#reviews [data-scroll]").forEach(button => {
+        button.addEventListener("click", () => {
+          interact();
+          const step = span / cards.length;
+          const index = Math.round(track.scrollLeft / step) + Number(button.dataset.scroll);
+          track.scrollTo({left: index * step, behavior: reduced.matches ? "instant" : "smooth"});
+        });
+      });
+      reduced.addEventListener("change", update);
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        update();
+      }).observe(track);
+    }
+    setupTestimonials();
   </script>
   <div hidden>{{ checkout_catalog|json_script:"checkoutCatalog" }}</div>
   <script src="/static/store/cart.js" defer></script>
